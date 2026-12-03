@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        var t = localStorage.getItem("pyground:theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <title>Pyground | Free Online Python Interpreter, No Ads</title>
+    <meta
+      name="description"
+      content="Run Python in your browser with Pyground: a free, ad-free online Python interpreter with input(), matplotlib plots and pip packages. Your code never leaves your device."
+    />
+    <link rel="canonical" href="https://pyground.richykoshy.dev/" />
+    <meta name="theme-color" content="#0B0E1C" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pyground" />
+    <meta property="og:title" content="Pyground | Free Online Python Interpreter, No Ads" />
+    <meta
+      property="og:description"
+      content="Run Python in your browser, free and ad-free, with input(), matplotlib and pip packages."
+    />
+    <meta property="og:url" content="https://pyground.richykoshy.dev/" />
+    <meta property="og:image" content="https://pyground.richykoshy.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pyground: a free online Python interpreter with no ads." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pyground | Free Online Python Interpreter, No Ads" />
+    <meta
+      name="twitter:description"
+      content="Run Python in your browser, free and ad-free, with input(), matplotlib and pip packages."
+    />
+    <meta name="twitter:image" content="https://pyground.richykoshy.dev/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Pyground",
+        "url": "https://pyground.richykoshy.dev/",
+        "description": "A free, ad-free online Python interpreter that runs entirely in your browser.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Richy Koshy", "url": "https://richykoshy.dev" }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#editor">Skip to editor</a>
+
+    <header class="toolbar">
+      <h1 class="brand">
+        <span class="wordmark" aria-hidden="true"><svg class="logo" viewBox="0 0 32 32" focusable="false"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="currentColor"/><path d="M13 11v10l8-5Z" fill="var(--accent-contrast)"/></svg>Pyground</span>
+        <span class="visually-hidden">Pyground: </span><span class="tagline">Online Python Interpreter</span>
+      </h1>
+
+      <div class="actions" role="toolbar" aria-label="Editor actions">
+        <button id="run" class="btn btn-primary" type="button" disabled aria-keyshortcuts="Control+Enter Meta+Enter" title="Run (Ctrl+Enter)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+          <span>Run</span>
+        </button>
+        <button id="stop" class="btn" type="button" disabled title="Stop the running program">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="currentColor"/></svg>
+          <span>Stop</span>
+        </button>
+        <button id="clear" class="btn" type="button" title="Clear output">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6.5 4V2.75h3V4M4.5 4l.6 9.25h5.8L11.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Clear</span>
+        </button>
+        <button id="share" class="btn" type="button" title="Copy a link to this code">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.75 9.25a2.75 2.75 0 0 0 4 .1l2-2a2.83 2.83 0 0 0-4-4l-.9.9M9.25 6.75a2.75 2.75 0 0 0-4-.1l-2 2a2.83 2.83 0 0 0 4 4l.9-.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Share</span>
+        </button>
+        <button id="theme" class="btn btn-icon" type="button" aria-label="Switch to light theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v1.75M8 13.25V15M1 8h1.75M13.25 8H15M3.05 3.05l1.24 1.24M11.71 11.71l1.24 1.24M3.05 12.95l1.24-1.24M11.71 4.29l1.24-1.24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.75 5.75 0 0 1 6.4 2.5a5.75 5.75 0 1 0 7.1 7.1Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <div class="meta">
+        <span id="toast" class="toast" role="status" aria-live="polite" hidden></span>
+        <span id="status" class="status" data-state="loading" role="status" aria-live="polite">Loading Python...</span>
+      </div>
+    </header>
+
+    <div id="shared-banner" class="banner" hidden>
+      <span>Viewing shared code. Your edits will be saved locally.</span>
+      <button class="banner-close" type="button" data-dismiss aria-label="Dismiss">&times;</button>
+    </div>
+    <div id="isolation-banner" class="banner banner-warn" hidden>
+      <span>This page is not cross-origin isolated, so input() is unavailable and Stop will restart Python instead of interrupting it. Plain runs still work.</span>
+      <button class="banner-close" type="button" data-dismiss aria-label="Dismiss">&times;</button>
+    </div>
+
+    <main>
+      <section id="workspace" class="workspace" aria-label="Python editor and output">
+        <div class="pane pane-editor">
+          <div class="pane-head"><span>main.py</span></div>
+          <div id="editor" class="code-host" tabindex="-1"></div>
+        </div>
+        <div
+          id="divider"
+          class="divider"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize editor and output"
+          aria-valuemin="20"
+          aria-valuemax="80"
+          aria-valuenow="55"
+          tabindex="0"
+        ></div>
+        <div class="pane pane-output">
+          <div class="pane-head"><span>Output</span></div>
+          <div id="output" class="output" aria-label="Program output"></div>
+        </div>
+      </section>
+
+      <section class="about" aria-labelledby="about-title">
+        <div class="about-inner">
+          <h2 id="about-title">A free online Python interpreter, with no ads</h2>
+          <p class="lede">
+            Pyground runs real Python (CPython, compiled to WebAssembly by
+            <a href="https://pyodide.org/">Pyodide</a>) right in your browser. There is nothing to install, no
+            account to make and nothing to pay. Write code in the editor, press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, and
+            see the result in the output.
+          </p>
+
+          <div class="about-grid">
+            <div>
+              <h3>Features</h3>
+              <ul>
+                <li><strong>input() works.</strong> Programs can ask questions and you answer inline in the output.</li>
+                <li><strong>Plots appear inline.</strong> matplotlib figures show up where <code>plt.show()</code> is called.</li>
+                <li><strong>Batteries included.</strong> numpy, pandas, scipy, matplotlib and more load automatically when you import them.</li>
+                <li><strong>pip packages.</strong> Import a package that is not installed and Pyground offers to install it from PyPI.</li>
+                <li><strong>Stop anytime.</strong> Infinite loop? Press Stop and the page stays responsive.</li>
+                <li><strong>Share a link.</strong> Your code is packed into the link itself, so no server stores it.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Privacy</h3>
+              <p>
+                Your code never leaves your browser. Pyground has no backend, no accounts, no cookies, no analytics
+                and no ads. Code is saved in your browser's local storage so it is still there when you come back.
+                Python itself and any packages you import are downloaded from the jsDelivr CDN and PyPI.
+              </p>
+              <h3>Limits</h3>
+              <p>
+                Pyground runs in a browser sandbox, so programs cannot open network sockets, use threads, or install
+                packages that need compiled code unless Pyodide already ships them. Installed packages last until you
+                close or reload the tab.
+              </p>
+            </div>
+          </div>
+
+          <h3>Try an example</h3>
+          <div class="examples">
+            <figure class="example">
+              <figcaption>
+                <span>Guess the number</span>
+                <button class="btn btn-small" type="button" data-example="ex-guess">Open in editor</button>
+              </figcaption>
+<pre id="ex-guess"><code>import random
+
+secret = random.randint(1, 20)
+for attempt in range(1, 6):
+    guess = int(input("Guess a number from 1 to 20: "))
+    if guess == secret:
+        print(f"Correct, in {attempt} tries!")
+        break
+    print("Too low" if guess &lt; secret else "Too high")
+else:
+    print("Out of tries. It was", secret)</code></pre>
+            </figure>
+            <figure class="example">
+              <figcaption>
+                <span>Plot a sine wave</span>
+                <button class="btn btn-small" type="button" data-example="ex-plot">Open in editor</button>
+              </figcaption>
+<pre id="ex-plot"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 2 * np.pi, 200)
+plt.plot(x, np.sin(x), label="sin(x)")
+plt.plot(x, np.cos(x), label="cos(x)")
+plt.legend()
+plt.title("Sine and cosine")
+plt.show()</code></pre>
+            </figure>
+            <figure class="example">
+              <figcaption>
+                <span>Analyse data with pandas</span>
+                <button class="btn btn-small" type="button" data-example="ex-pandas">Open in editor</button>
+              </figcaption>
+<pre id="ex-pandas"><code>import pandas as pd
+
+sales = pd.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr"],
+    "units": [120, 95, 140, 160],
+    "price": [9.5, 9.5, 10.0, 10.0],
+})
+sales["revenue"] = sales["units"] * sales["price"]
+print(sales)
+print("\nTotal revenue:", sales["revenue"].sum())</code></pre>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Pyground is free and ad-free.</span>
+      <a href="https://richykoshy.dev">Built by Richy Koshy</a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

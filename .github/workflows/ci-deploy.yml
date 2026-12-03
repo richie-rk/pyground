@@ -1,0 +1,85 @@
+name: CI & Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check and build
+        run: npm run build
+
+      - name: Check the cross-origin isolation headers are in the build
+        run: |
+          grep -q "Cross-Origin-Opener-Policy: same-origin" dist/_headers
+          grep -q "Cross-Origin-Embedder-Policy: require-corp" dist/_headers
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    needs: build
+    # Production on pushes to main; previews for pull requests from this repo (forks get no secrets).
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+      url: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=pyground --branch=${{ github.head_ref || github.ref_name }} --commit-dirty=true
+
+      - name: Verify the deployment is cross-origin isolated
+        env:
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          for i in 1 2 3 4 5 6; do
+            headers=$(curl -sSI "$URL" || true)
+            if echo "$headers" | grep -qi "cross-origin-embedder-policy: require-corp" \
+              && echo "$headers" | grep -qi "cross-origin-opener-policy: same-origin"; then
+              echo "COOP and COEP are set on $URL"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::COOP/COEP headers missing on $URL"
+          echo "$headers"
+          exit 1

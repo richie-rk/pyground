@@ -1,0 +1,24 @@
+{
+  "name": "pyground",
+  "private": true,
+  "license": "MIT",
+  "description": "A free, ad-free online Python interpreter that runs entirely in the browser.",
+  "author": "Richy Koshy (https://richykoshy.dev)",
+  "repository": "github:richie-rk/pyground",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lz-string": "^1.5.0",
+    "monaco-editor": "^0.58.0"
+  },
+  "devDependencies": {
+    "pyodide": "314.0.8",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
